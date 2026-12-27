@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>元宝钢琴学堂 2.3 · 全体系总览</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5c3f20}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#hero{flex:none;background:linear-gradient(160deg,#fdf8ec,#f0e2c8);
+ padding:12px 14px 10px;border-bottom:1px solid #d9c4a0}
+#hero .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#hero h1{font-size:17px;color:#5a3816;letter-spacing:.5px}
+#hero .v{font-size:9.5px;color:#a07a3c;white-space:nowrap}
+#hero .sub{font-size:10px;color:#8a6c46;line-height:1.6;margin-top:3px}
+#quick{display:flex;gap:6px;margin-top:9px}
+.qi{flex:1;background:rgba(255,252,244,.92);border:1px solid #ddc9a8;
+ border-radius:11px;padding:7px 8px;text-align:center}
+.qi b{display:block;font-size:15px;color:#c9601c;line-height:1.35}
+.qi span{font-size:9px;color:#8a6c46}
+#scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px 20px}
+#scroll h2{font-size:12px;color:#8a5a24;letter-spacing:1px;margin:2px 0 9px}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.mc{background:linear-gradient(150deg,#fffdf8,#f7eedb);border:1px solid #d9c4a0;
+ border-radius:15px;padding:11px 12px;cursor:pointer;min-height:100px;
+ display:flex;flex-direction:column;justify-content:space-between;
+ -webkit-tap-highlight-color:transparent}
+.mc:active{transform:scale(.98);border-color:#c9601c}
+.mc .ic{font-size:23px;line-height:1.2}
+.mc h3{font-size:12.5px;color:#5a3816;margin:3px 0 2px}
+.mc p{font-size:9.5px;color:#8a6c46;line-height:1.55}
+.mc .tag{align-self:flex-start;font-size:8.5px;color:#8a5a24;
+ background:rgba(201,162,60,.18);border-radius:8px;padding:2px 7px;margin-top:6px}
+.mc.p0{border-left:3px solid #c9601c}.mc.p1{border-left:3px solid #c9a23c}
+.mc.p2{border-left:3px solid #6a8f9c}
+#note{margin-top:13px;background:rgba(255,252,244,.9);border:1px solid #ddc9a8;
+ border-radius:12px;padding:10px 12px;font-size:10px;color:#8a6c46;line-height:1.75}
+#note b{color:#8a5a24}
+#bar{flex:none;display:flex;gap:5px;padding:7px 10px calc(8px + env(safe-area-inset-bottom));
+ background:#f0e2c8;border-top:1px solid #d9c4a0}
+.hb{flex:1;font-size:10px;padding:8px 4px;border-radius:11px;border:1px solid #b8893f;
+ background:#fffdf8;color:#6b4a2a;text-align:center;cursor:pointer;white-space:nowrap}
+.hb.pri{background:#8a5a24;color:#fff;border-color:#8a5a24;font-weight:bold}
+@media (max-aspect-ratio:4/5){
+ #hero h1{font-size:15px}#grid{gap:7px}.mc{padding:9px 10px;min-height:94px}
+ .mc .ic{font-size:20px}.mc h3{font-size:11.5px}.mc p{font-size:9px}
+ .qi b{font-size:13px}}
+</style></head><body>
+<div id="app">
+ <div id="hero"><div class="r"><h1>🎹 元宝钢琴学堂 2.0</h1>
+  <span class="v">全体系 · 茉莉花曲库版</span></div>
+  <div class="sub">音乐启蒙 → 演奏 → 示范 → 评测 → 课程 → 进度，一套完全离线的学习闭环</div>
+  <div id="quick"></div></div>
+ <div id="scroll"><h2>六大子系统 · 点卡片直达</h2><div id="grid"></div>
+  <div id="note"></div></div>
+ <div id="bar"><button class="hb pri" id="bProg">★ 进度与成就</button>
+  <button class="hb" id="bCourse">✎ 继续上课</button>
+  <button class="hb" id="bEval">🎯 开始评测</button>
+  <button class="hb" id="bShow">◉ 3D 展示</button>
+  <button class="hb" id="bAudit">♫ 音质审核</button></div>
+</div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ var M=[
+  {ic:'◉',n:'3D 展示',p:'show.html',t:'P0 · 1.0',
+   d:'1852 件复刻三角钢琴、12 道装配工序、10 档自动巡览',c:'p0'},
+  {ic:'⌨',n:'键盘演奏',p:'piano.html',t:'继承 2.22',
+   d:'88 键逐键频率、v4 声学引擎、力度/整音/调律/踏板',c:'p0'},
+  {ic:'𝄞',n:'乐谱引擎',p:'score.html',t:'P1 · 1.1',
+   d:'五线谱 + 简谱双视图、播放头、谱↔键↔声三方联动',c:'p1'},
+  {ic:'▶',n:'示范学习',p:'demo.html',t:'P2 · 1.2',
+   d:'10 级曲库、指法浮层、伴奏节拍、示范⇄练习',c:'p1'},
+  {ic:'✎',n:'启蒙课程',p:'course.html',t:'P4 · 1.4',
+   d:'8 阶解锁、四段式课时、24 道知识点题、掌握度存档',c:'p1'},
+  {ic:'🎯',n:'跟弹评测',p:'evaluate.html',t:'P3 · 1.3',
+   d:'等待式/跟随式、四维评分、热力图、错音重练',c:'p2'}
+ ];
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function mastery(i,db){
+   var r=(db.done&&db.done[i])||{read:0,quiz:-1,play:-1};
+   return .20*(r.read?1:0)+.40*Math.max(0,r.quiz)+.40*Math.max(0,r.play);}
+ function today(){var d=new Date();return d.getFullYear()+'-'+
+   ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function stats(){
+   var db=rd('pa_course_v1',{done:{},unlocked:0,cur:0}),tot=0;
+   for(var i=0;i<8;i++)tot+=mastery(i,db);
+   tot=tot/8;
+   var log=rd('pa_practice_log',[]),d=today(),tm=0,cm=0;
+   log.forEach(function(x){cm+=x.sec;if(x.d===d)tm+=x.sec;});
+   var best=0,bn=0;
+   try{for(var j=0;j<localStorage.length;j++){
+     var k=localStorage.key(j);if(k.indexOf('pa_eval_best_')===0){
+       bn++;var v=parseFloat(localStorage.getItem(k)||'0');if(v>best)best=v;}}}catch(e){}
+   return {tot:tot,unlocked:(db.unlocked||0)+1,tm:tm,cm:cm,best:best,bn:bn,
+     days:(function(){var s={};log.forEach(function(x){s[x.d]=1;});return Object.keys(s).length;})()};
+ }
+ var s=stats();
+ $('quick').innerHTML='<div class="qi"><b>'+(s.tot*100).toFixed(0)+'%</b><span>总掌握度</span></div>'+
+  '<div class="qi"><b>'+s.unlocked+'/8</b><span>已解锁阶</span></div>'+
+  '<div class="qi"><b>'+(s.cm/60).toFixed(1)+'</b><span>累计分钟</span></div>'+
+  '<div class="qi"><b>'+(s.best*100).toFixed(0)+'</b><span>最佳评测分</span></div>';
+ $('grid').innerHTML=M.map(function(x,i){return '<div class="mc '+x.c+'" data-p="'+x.p+'">'+
+   '<div><div class="ic">'+x.ic+'</div><h3>'+x.n+'</h3><p>'+x.d+'</p></div>'+
+   '<span class="tag">'+x.t+'</span></div>';}).join('');
+ $('note').innerHTML='<b>2.0 全体系封装</b>：8 个导航入口统一编排；各页接入轻量学习埋点，'+
+   '进度页据此生成每日目标、练习时长、掌握度曲线与 12 枚徽章。'+
+   '2.3 起曲库新增《好一朵美丽的茉莉花》（11 首分级曲目）；杂音修复与 v6 声学定稿可查。<br>'+
+   '所有数据仅存本机 WebView，无账号、无联网依赖。<br>'+
+   '当前档案：练习 '+s.days+' 天 / 累计 '+(s.cm/60).toFixed(1)+' 分钟 / '+
+   s.bn+' 首曲目有评测最佳分。首次使用 Progress 需先走一阶课程或一次评测才有数据。';
+ $('grid').addEventListener('click',function(e){
+   var el=e.target;while(el&&el!==this){
+     if(el.classList&&el.classList.contains('mc')){
+       location.href=el.getAttribute('data-p');return;}el=el.parentNode;}
+ });
+ $('bProg').onclick=function(){location.href='progress.html';};
+ $('bCourse').onclick=function(){location.href='course.html';};
+ $('bEval').onclick=function(){location.href='evaluate.html';};
+ $('bShow').onclick=function(){location.href='show.html';};
+ $('bAudit').onclick=function(){location.href='audit.html';};
+})();
+</script>
+<script>
+/* ══ 元宝钢琴学堂 2.0 · 统一学习埋点（只读计时，不改动页面逻辑） ══ */
+(function(){
+ var LOG='pa_practice_log',VIS='pa_page_visits';
+ var page=(location.pathname.split('/').pop()||'index.html').split('#')[0]||'index.html';
+ function day(){var d=new Date();return d.getFullYear()+'-'+
+   ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ var v=rd(VIS,{});v[page]=(v[page]||0)+1;wr(VIS,v);
+ var last=Date.now(),acc=0,hidden=false;
+ function flush(){
+   var now=Date.now(),dt=Math.min(30,(now-last)/1000);last=now;
+   if(hidden||dt<=0)return;
+   acc+=dt;if(acc<10)return;
+   var use=acc;acc=0,last=now;
+   var a=rd(LOG,[]),d=day(),f=null;
+   for(var i=0;i<a.length;i++)if(a[i].d===d&&a[i].p===page){f=a[i];break;}
+   if(f)f.sec=Math.round((f.sec+use)*10)/10;
+   else a.push({d:d,p:page,sec:Math.round(use*10)/10});
+   if(a.length>500)a=a.slice(-500);
+   wr(LOG,a);
+ }
+ document.addEventListener('visibilitychange',function(){
+   hidden=document.hidden;last=Date.now();
+   if(!hidden){last=Date.now();}else{flush();}
+ });
+ window.addEventListener('pagehide',flush);
+ setInterval(flush,10000);
+})();
+</script>
+</body></html>

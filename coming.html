@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>元宝钢琴学堂 · 模块</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(circle at 50% 18%,#fbf4e4,#efe3ca 70%,#e2d2b3);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5c3f20}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:18px;text-align:center}
+#k{font-size:11px;letter-spacing:3px;color:#a07a3c;margin-bottom:10px}
+#ic{width:84px;height:84px;border-radius:26px;background:linear-gradient(145deg,#d9a94f,#8a5a24);
+  display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff6e0;
+  box-shadow:0 10px 26px rgba(120,80,30,.28);margin-bottom:16px}
+h1{font-size:21px;margin-bottom:8px;color:#4a3116}
+#sub{font-size:11.5px;color:#8a6c46;line-height:1.75;max-width:330px;margin-bottom:16px}
+#card{background:rgba(255,252,244,.90);border:1px solid #d9c4a0;border-radius:16px;
+  padding:14px 16px;max-width:340px;width:100%;text-align:left;box-shadow:0 6px 18px rgba(120,90,50,.12)}
+#card h3{font-size:11px;color:#8a5a24;margin-bottom:9px;letter-spacing:1px}
+#card li{font-size:10.5px;line-height:1.9;color:#6b4a2a;list-style:none}
+#card li:before{content:"◇ ";color:#c9a23c}
+#bar{margin-top:16px;width:230px;height:7px;background:#ddc9a4;border-radius:5px;overflow:hidden}
+#fill{height:100%;width:0%;background:linear-gradient(90deg,#c9a23c,#8a5a24);border-radius:5px}
+#st{margin-top:8px;font-size:10px;color:#9a7c52;line-height:1.7}
+#foot{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:9.5px;color:#a08a68}
+</style></head><body>
+<div id="wrap"><div id="k">元宝钢琴学堂 · 1.0</div>
+<div id="ic">♪</div><h1 id="title">模块</h1><div id="sub"></div>
+<div id="card"><h3 id="ch">本阶段交付</h3><ul id="li"></ul></div>
+<div id="bar"><div id="fill"></div></div><div id="st"></div></div>
+<div id="foot">2.3 茉莉花曲库版已就绪 · 总览 / 3D / 键盘 / 乐谱 / 示范 / 课程 / 评测 / 进度</div>
+<script>
+var M={
+ score:{ic:'𝄞',t:'乐谱引擎',s:'五线谱 + 简谱双视图、播放头、谱↔键↔声三方联动',
+   h:'P1 · 版本 1.1',li:['记谱数据模型（音符 / 时值 / 指法 / 手别 / 反复）',
+   '五线谱与简谱双视图离线自绘','音频绝对时钟播放头，变速不变调',
+   '点谱发声 + 88 键高亮 + 频率显示','现有 6 首示范曲自动转谱（含《茉莉花》）'],w:0},
+ demo:{ic:'▶',t:'示范学习',s:'已就绪于 1.2：顶部「示范」直达',
+   h:'P2 · 版本 1.2',li:['谱面播放头 + 键面 + 发声三同步','分手示范 / AB 分段循环 / 逐句慢放',
+   '指法浮层与变速档位','10 级难度分级曲目库','伴奏与节拍器轨'],w:0},
+ course:{ic:'✎',t:'启蒙课程',s:'已就绪于 1.4：顶部「课程」直达',
+   h:'P4 · 版本 1.4',li:['认识键盘 / 节奏 / 五线谱 / 单手 / 双手',
+   '音阶琶音 / 踏板表情 / 经典小品','四段式课时与知识点小测','课程解锁与掌握度（含评测联动）'],w:0},
+ progress:{ic:'★',t:'进度与成就',s:'已就绪于 2.0：顶部「进度」直达',
+   h:'P5 · 版本 2.0',li:['评测已就绪于 1.3：顶部「评测」直达','音准 / 节奏 / 完整度 / 流畅度四维评分',
+   '逐小节热力图与错音诊断','练习时长与成就徽章','无账号，完全离线可用'],w:0}
+};
+var k=(location.hash||'#score').slice(1),m=M[k]||M.score;
+document.getElementById('ic').textContent=m.ic;
+document.getElementById('title').textContent=m.t;
+document.getElementById('sub').textContent=m.s;
+document.getElementById('ch').textContent=m.h;
+document.getElementById('li').innerHTML=m.li.map(function(x){return '<li>'+x+'</li>';}).join('');
+document.getElementById('fill').style.width=m.w+'%';
+document.getElementById('st').innerHTML='该模块将在 <b>'+m.h.split(' · ')[0]+'</b> 交付<br>当前完成度 '+m.w+'% · 骨架与导航已建立';
+</script><script>
+/* ══ 元宝钢琴学堂 2.0 · 统一学习埋点（只读计时，不改动页面逻辑） ══ */
+(function(){
+ var LOG='pa_practice_log',VIS='pa_page_visits';
+ var page=(location.pathname.split('/').pop()||'index.html').split('#')[0]||'index.html';
+ function day(){var d=new Date();return d.getFullYear()+'-'+
+   ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ var v=rd(VIS,{});v[page]=(v[page]||0)+1;wr(VIS,v);
+ var last=Date.now(),acc=0,hidden=false;
+ function flush(){
+   var now=Date.now(),dt=Math.min(30,(now-last)/1000);last=now;
+   if(hidden||dt<=0)return;
+   acc+=dt;if(acc<10)return;
+   var use=acc;acc=0,last=now;
+   var a=rd(LOG,[]),d=day(),f=null;
+   for(var i=0;i<a.length;i++)if(a[i].d===d&&a[i].p===page){f=a[i];break;}
+   if(f)f.sec=Math.round((f.sec+use)*10)/10;
+   else a.push({d:d,p:page,sec:Math.round(use*10)/10});
+   if(a.length>500)a=a.slice(-500);
+   wr(LOG,a);
+ }
+ document.addEventListener('visibilitychange',function(){
+   hidden=document.hidden;last=Date.now();
+   if(!hidden){last=Date.now();}else{flush();}
+ });
+ window.addEventListener('pagehide',flush);
+ setInterval(flush,10000);
+})();
+</script>
+</body></html>

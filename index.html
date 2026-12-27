@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>元宝钢琴学堂 2.3 · 音质审核（含杂音排查）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5c3f20}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#head{flex:none;padding:9px 12px 7px;background:linear-gradient(#fdf8ec,#f0e2c8);
+ border-bottom:1px solid #d9c4a0}
+#head .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#head b{font-size:14px;color:#5a3816}
+#head .mt{font-size:9.5px;color:#a07a3c;white-space:nowrap}
+#head .sub{font-size:9.5px;color:#8a6c46;margin-top:3px;line-height:1.5}
+#chips{flex:none;display:flex;gap:4px;padding:6px 9px;background:#f7eedb;
+ border-bottom:1px solid #e3d3b4;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ch{flex:none;font-size:9.5px;padding:6px 9px;border-radius:11px;border:1px solid #c9a878;
+ background:#fffdf8;color:#6b4a2a;cursor:pointer;white-space:nowrap}
+.ch.on{background:#8a5a24;color:#fff;border-color:#8a5a24}
+#body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px 24px}
+h2{font-size:12.5px;color:#8a5a24;margin:4px 0 8px;letter-spacing:.5px}
+.card{background:rgba(255,252,244,.93);border:1px solid #ddc9a8;border-radius:13px;
+ padding:11px 12px;margin-bottom:9px}
+.card h3{font-size:11px;color:#8a5a24;margin-bottom:7px}
+.card p{font-size:10px;color:#6b4a2a;line-height:1.75}
+canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
+ border:1px solid #ddc9a8;border-radius:12px;margin-bottom:9px}
+.fix{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #e0cfae;font-size:10px;line-height:1.65}
+.fix:last-child{border-bottom:0}
+.fix .n{flex:none;width:22px;height:22px;border-radius:50%;background:#c9601c;color:#fff;
+ display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:10px}
+.fix .t{flex:1}.fix .t b{color:#8a5a24}
+.fix .t em{font-style:normal;color:#2f7a3a}
+.kv{display:flex;flex-wrap:wrap;gap:5px}
+.kv i{font-style:normal;font-size:9.5px;background:rgba(217,169,79,.16);
+ border-radius:8px;padding:4px 8px;color:#8a5a24}
+.kv i b{color:#c9601c}
+.row{display:flex;justify-content:space-between;font-size:10px;padding:5px 0;
+ border-bottom:1px dashed #e0cfae}
+.row:last-child{border-bottom:0}.row b{color:#8a5a24}
+.lg{display:flex;gap:12px;font-size:9px;color:#8a6c46;margin:-3px 0 9px}
+.lg span{display:flex;align-items:center;gap:4px}
+.lg i{width:12px;height:4px;border-radius:2px;display:inline-block}
+#bar{flex:none;display:flex;gap:5px;padding:7px 10px calc(8px + env(safe-area-inset-bottom));
+ background:#f0e2c8;border-top:1px solid #d9c4a0}
+.ab{flex:1;font-size:9.5px;padding:8px 2px;border-radius:11px;border:1px solid #b8893f;
+ background:#fffdf8;color:#6b4a2a;text-align:center;cursor:pointer;white-space:nowrap}
+.ab.pri{background:#8a5a24;color:#fff;border-color:#8a5a24;font-weight:bold}
+@media (max-aspect-ratio:4/5){#head b{font-size:12.5px}canvas{height:136px}
+ .ab{font-size:9px}.ch{font-size:9px;padding:6px 7px}}
+</style></head><body>
+<div id="app">
+ <div id="head"><div class="r"><b>♫ 音质音色复核 · v6.1 杂音修复</b>
+  <span class="mt">2.2 · 多音削波复核</span></div>
+  <div class="sub" id="hS"></div></div>
+ <div id="chips"></div>
+ <div id="body"></div>
+ <div id="bar"><button class="ab pri" id="bHome">⌂ 总览</button>
+  <button class="ab" id="bPiano">⌨ 试听键盘</button>
+  <button class="ab" id="bEval">🎯 去评测</button></div>
+</div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ /* 本轮 44.1kHz 离线录音实测（起音对齐后固定窗口） */
+ var D={
+  regN:['A0','C2','C3','C4','C5','C6','C7','C8'],
+  reg4:[-56.8,-47.0,-45.1,-45.2,-44.9,-45.5,-45.1,-51.1],
+  reg6:[-44.8,-37.6,-38.7,-38.6,-40.5,-42.4,-43.3,-49.5],
+  pwN:['pp','mf','f','ff'],
+  pw4:[-46.8,-44.1,-46.0,-41.6],pw6:[-46.5,-38.5,-34.7,-33.0],
+  h4:[1,1.42,1.45,.87,.91,.34,.19],h6:[1,.91,1.0,.37,.30,.13,.04],
+  voice:[.19,.25,.31],tone:[.25,.28,.32],
+  voiceDb:[-50.7,-43.6,-43.1],toneDb:[-47.7,-44.1,-42.2],
+  nz:{peak4:7.31,peak7:1.79,clip4:1733,clip7:202,rms4:-13.9,rms7:-22.4,
+      dry4:.80,dry7:.28,ratio4:2,ratio7:12}
+ };
+ var CH=['审核结论','音区均衡','力度与谐波','整音与音色','杂音排查'];
+ var C={tab:0};
+ window.__AU={D:D,C:C,setTab:setTab};
+ function axes(cv,label,lo,hi,unit){
+  var w=cv.clientWidth||320,h=cv.clientHeight||150,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+  c.clearRect(0,0,w,h);var L=36,R=10,T=14,B=22,pw=w-L-R,ph=h-T-B;
+  c.strokeStyle='#e0cfae';c.lineWidth=1;c.font='8.5px sans-serif';c.fillStyle='#a07a3c';
+  for(var g=0;g<=4;g++){var y=T+ph*g/4;c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();
+   c.textAlign='right';c.fillText((hi-(hi-lo)*g/4).toFixed(0)+unit,L-4,y+3);c.textAlign='left';}
+  return {c:c,L:L,R:R,T:T,B:B,pw:pw,ph:ph,w:w,h:h};
+ }
+ function lineChart(id,labels,series,lo,hi,unit){
+  var cv=$(id);if(!cv)return;var a=axes(cv,'',lo,hi,unit),c=a.c;
+  function X(i){return a.L+(labels.length>1?a.pw*i/(labels.length-1):a.pw/2);}
+  function Y(v){return a.T+a.ph*(hi-Math.max(lo,Math.min(hi,v)))/(hi-lo);}
+  series.forEach(function(s){
+   c.beginPath();c.moveTo(X(0),Y(s.v[0]));
+   for(var i=1;i<s.v.length;i++)c.lineTo(X(i),Y(s.v[i]));
+   c.strokeStyle=s.col;c.lineWidth=2;c.stroke();
+   for(var j=0;j<s.v.length;j++){c.beginPath();c.arc(X(j),Y(s.v[j]),2.6,0,6.284);
+    c.fillStyle=s.col;c.fill();}
+  });
+  c.fillStyle='#8a6c46';c.font='8px sans-serif';c.textAlign='center';
+  labels.forEach(function(t,i){c.fillText(t,X(i),a.h-6);});c.textAlign='left';
+ }
+ function bars(id,labels,series,lo,hi,unit){
+  var cv=$(id);if(!cv)return;var a=axes(cv,'',lo,hi,unit),c=a.c;
+  var n=labels.length,g=a.pw/n,bw=g*.62/Math.max(1,series.length);
+  labels.forEach(function(t,i){
+   series.forEach(function(s,k){
+    var v=Math.max(lo,Math.min(hi,s.v[i])),bh=a.ph*(v-lo)/(hi-lo),
+        x=a.L+g*i+g*.19+k*bw,y=a.T+a.ph-bh;
+    c.fillStyle=s.col;c.fillRect(x,y,bw-.6,Math.max(1,bh));
+   });
+   c.fillStyle='#8a6c46';c.font='8px sans-serif';c.textAlign='center';
+   c.fillText(t,a.L+g*i+g/2,a.h-6);c.textAlign='left';
+  });
+ }
+ function secConclusion(){
+  return '<h2>本轮查出 6 项系统性偏差</h2><div class="card">'+
+   [['弦槌冲击谱方向反了','旧式 lo=1−exp(−fk/fmax) 把低于 fmax 的泛音压掉，越用力/越明亮反而越暗越弱','改为低泛音满幅、fk>fmax 软幂律衰减'],
+    ['基频厚度缺失','C4 第 2/3 泛音是基频的 1.42 / 1.45 倍，音色偏金属铃声','基频回到主导，谐波列自然递减'],
+    ['低音空、A0 过弱','A0 比中音低 11.6dB，基频几乎被压没','A0 提升 12.0dB，低次泛音恢复'],
+    ['三套档位方向错乱','明亮整音比柔和更暗、明亮音色档最弱（-46.6dB）','整音 / 音色 / 力度亮度全部单调'],
+    ['力度动态被压扁','pp→ff 仅 5.2dB，修复冲击谱后一度只剩 1.2dB','力度→声能 vel² 映射，拉到 13.5dB'],
+    ['跨音区响度失衡','修低音后极差一度扩大到 18.4dB','泛音能量按 K 归一 + 高音辐射补偿，收敛到 11.9dB']
+   ].map(function(x,i){return '<div class="fix"><div class="n">'+(i+1)+'</div>'+
+     '<div class="t"><b>'+x[0]+'</b>：'+x[1]+'<br><em>→ '+x[2]+'</em></div></div>';}).join('')+
+   '</div><div class="card"><h3>试过但否决的一档</h3><p>把弦槌谱峰的力度指数从 vel^0.45 提到 vel^0.72，'+
+   '实测 pp→ff 动态冲到 18.3dB 且整音亮度非单调，已回滚；最终定稿 vel^0.45。</p></div>'+
+   '<h2>验收速览</h2><div class="card"><div class="kv">'+
+   '<i>跨音区极差 <b>11.9dB</b></i><i>pp→ff 动态 <b>13.5dB</b></i>'+
+   '<i>整音亮度 <b>0.19→0.31</b></i><i>音色亮度 <b>0.25→0.32</b></i>'+
+   '<i>和弦峰 <b>0.161</b> 无削波</i><i>踏板斜率 <b>−23.8→−11.5</b> dB/s</i>'+
+   '<i>松键 <b>0.18s</b> 制音</i><i>引擎已应用到 <b>6 个发声页</b></i></div></div>';
+ }
+ function secRegion(){
+  return '<h2>8 个音区响度（起音后 0.6s RMS，dB）</h2><canvas id="cvReg"></canvas>'+
+   '<div class="lg"><span><i style="background:#a08a68"></i> v4 旧引擎</span>'+
+   '<span><i style="background:#c9601c"></i> v6 定稿</span></div>'+
+   '<div class="card"><h3>逐区数据</h3>'+
+   D.regN.map(function(n,i){return '<div class="row"><span>'+n+'</span><b>'+
+     D.reg4[i].toFixed(1)+' → '+D.reg6[i].toFixed(1)+' dB</b></div>';}).join('')+
+   '</div><div class="card"><h3>口径</h3><p>每组独立加载、起音对齐后取固定 0.6s 窗，'+
+   '避免录音块边界与拍频相位污染。C8 仍偏弱属真实钢琴顶音区衰减极快的物理特性，'+
+   '不强行拉平；A0 与中音差已从 11.6dB 收到 6.2dB。</p></div>';
+ }
+ function secPower(){
+  return '<h2>力度四档响度</h2><canvas id="cvPw"></canvas>'+
+   '<div class="lg"><span><i style="background:#a08a68"></i> v4</span>'+
+   '<span><i style="background:#c9601c"></i> v6</span></div>'+
+   '<h2>C4 谐波列（相对基频）</h2><canvas id="cvH"></canvas>'+
+   '<div class="lg"><span><i style="background:#a08a68"></i> v4：2/3 泛音盖过基频</span>'+
+   '<span><i style="background:#c9601c"></i> v6：基频主导、自然递减</span></div>'+
+   '<div class="card"><h3>为什么这是"音质正确"的关键</h3><p>真实三角钢琴 C4 的基频是最强分量之一，'+
+   '高次泛音递减且受击弦点节点抑制。旧式冲击谱把低泛音当"不够亮"压掉，听感薄、像铃声；'+
+   '定稿后基频厚度回来，力度、整音才谈得上音色差异。</p></div>';
+ }
+ function secVoice(){
+  return '<h2>整音三档 · 高频/基频能量</h2><canvas id="cvV"></canvas>'+
+   '<h2>音色三档 · 高频/基频能量</h2><canvas id="cvT"></canvas>'+
+   '<div class="card"><h3>档位亮度（dB 带比，越大越亮）</h3>'+
+   '<div class="row"><span>柔和整音 / 标准 / 明亮</span><b>'+D.voiceDb.map(function(x){return x.toFixed(1);}).join(' → ')+'</b></div>'+
+   '<div class="row"><span>音乐厅 / 柔和 / 明亮</span><b>'+D.toneDb.map(function(x){return x.toFixed(1);}).join(' → ')+'</b></div>'+
+   '</div><div class="card"><h3>结论</h3><p>三套档位方向全部纠正：柔和→标准→明亮整音 '+
+   D.voice.join(' → ')+'，音乐厅→柔和→明亮音色 '+D.tone.join(' → ')+'（谐波包络高/基比），'+
+   '单调上升且无交叉。踏板只延长 aftersound 斜率而不整体拉长时值，制音仍 0.18s 干净。</p></div>';
+ }
+ function secNoise(){
+  var n=D.nz;
+  return '<h2>用户反馈的"钢琴音之外还有一个杂音"</h2>'+
+   '<div class="card"><h3>结论：多音/示范播放时总线过载削波</h3>'+
+   '<p>不是节拍器也不是伴奏、不是交感共鸣、不是瞬态噪声、不是卷积混响，'+
+   '而是<b>干声主链路在播放示范曲时相干叠加到 0dBFS 以上 7~8 倍</b>，'+
+   '削波产生的谐波失真就是那层"沙沙／破音"的额外声音。'+
+   '单音与三音和弦不削波，所以 P6 的 26 组审核漏掉了整首示范曲这一档。</p></div>'+
+   '<div class="card"><h3>逐项排除（同参数关掉某一路再录）</h3>'+
+   [['断开卷积混响','峰值 7.34（不变）','排除'],
+    ['IR 缓冲全置零','峰值 7.35（不变）','排除'],
+    ['禁用交感共鸣','峰值 7.32（不变）','排除'],
+    ['去掉 tick 里的 noteOn','峰值 0.010','锁定主链路'],
+    ['把力度降到 0.10','峰值 6.03（几乎不降）','非力度驱动'],
+    ['干声 0.80→0.08','峰值 0.957、零削波','确认干声余量'],
+    ['v4 旧引擎对照','峰值 6.93（同样削波）','历史遗留，非 P6 引入']
+   ].map(function(x){return '<div class="row"><span>'+x[0]+'</span><b>'+x[1]+'　'+x[2]+'</b></div>';}).join('')+
+   '</div>'+
+   '<h2>修复前后（示范曲整段，重复实测）</h2><canvas id="cvNz"></canvas>'+
+   '<div class="lg"><span><i style="background:#a08a88"></i> v6 旧总线</span>'+
+   '<span><i style="background:#c9601c"></i> v6.1 修复</span></div>'+
+   '<div class="card"><h3>改了什么</h3>'+
+   [['干声增益 0.80 → 0.28','给多音相干叠加留 9dB 余量'],
+    ['压缩器 2:1/-8dB/6ms → 限幅器 12:1/-14dB/1ms','压住起音瞬态峰'],
+    ['程序化 IR 做能量归一（RMS 0.012）','压掉被卷积放大的宽带沙沙底噪'],
+    ['节拍器 square → sine，伴奏 triangle → sine','去掉与钢琴音色无关的电子嗡／滴答'],
+    ['两路增益同步下调','伴奏 .052→.040、节拍器 .075→.050']
+   ].map(function(x){return '<div class="fix"><div class="n">✓</div><div class="t"><b>'+x[0]+
+     '</b><br>'+x[1]+'</div></div>';}).join('')+'</div>'+
+   '<div class="card"><h3>代价（如实）</h3><p>示范段整体 RMS 约降 8dB（'+n.rms4+' → '+n.rms7+
+   ' dB），单音只轻约 4dB；削波样本 '+n.clip4+' → '+n.clip7+
+   '（降约 88%），峰值 '+n.peak4+' → '+n.peak7+'。仍有极少量瞬时削波，'+
+   '继续压会更明显地牺牲响度，因此停在这一档。</p></div>';
+ }
+ function setTab(t){
+  C.tab=t;
+  $('chips').innerHTML=CH.map(function(x,i){return '<div class="ch '+(i===t?'on':'')+
+   '" data-t="'+i+'">'+x+'</div>';}).join('');
+  $('body').innerHTML=[secConclusion(),secRegion(),secPower(),secVoice(),secNoise()][t];
+  $('body').scrollTop=0;
+  if(t===1)lineChart('cvReg',D.regN,[{v:D.reg4,col:'#a08a68'},{v:D.reg6,col:'#c9601c'}],-60,-32,'dB');
+  if(t===2){
+   lineChart('cvPw',D.pwN,[{v:D.pw4,col:'#a08a68'},{v:D.pw6,col:'#c9601c'}],-50,-30,'dB');
+   bars('cvH',['1','2','3','4','5','6','7'],[{v:D.h4,col:'#a08a68'},{v:D.h6,col:'#c9601c'}],0,2.5,'x');
+  }
+  if(t===4){
+   bars('cvNz',['峰值','削波/100','RMS幅值dB'],
+     [{v:[D.nz.peak4,D.nz.clip4/100,-D.nz.rms4],col:'#a08a88'},
+      {v:[D.nz.peak7,D.nz.clip7/100,-D.nz.rms7],col:'#c9601c'}],0,24,'');
+  }
+  if(t===3){
+   bars('cvV',['柔和','标准','明亮'],[{v:D.voice,col:'#c9601c'}],0,.4,'');
+   bars('cvT',['音乐厅','柔和','明亮'],[{v:D.tone,col:'#6a8f9c'}],0,.4,'');
+  }
+ }
+ $('chips').addEventListener('click',function(e){
+  var el=e.target;while(el&&el!==this){if(el.classList.contains('ch')){
+   setTab(+el.getAttribute('data-t'));return;}el=el.parentNode;}
+ });
+ $('bHome').onclick=function(){location.href='home.html';};
+ $('bPiano').onclick=function(){location.href='piano.html';};
+ $('bEval').onclick=function(){location.href='evaluate.html';};
+ window.addEventListener('resize',function(){setTab(C.tab);});
+ $('hS').textContent='v6.1 杂音修复已覆盖 6 个发声页 · 5 个页签可查实测数据与排除过程';
+ setTab(0);
+})();
+</script>
+<script>
+/* ══ 元宝钢琴学堂 2.0 · 统一学习埋点（只读计时，不改动页面逻辑） ══ */
+(function(){
+ var LOG='pa_practice_log',VIS='pa_page_visits';
+ var page=(location.pathname.split('/').pop()||'index.html').split('#')[0]||'index.html';
+ function day(){var d=new Date();return d.getFullYear()+'-'+
+   ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ var v=rd(VIS,{});v[page]=(v[page]||0)+1;wr(VIS,v);
+ var last=Date.now(),acc=0,hidden=false;
+ function flush(){
+   var now=Date.now(),dt=Math.min(30,(now-last)/1000);last=now;
+   if(hidden||dt<=0)return;
+   acc+=dt;if(acc<10)return;
+   var use=acc;acc=0,last=now;
+   var a=rd(LOG,[]),d=day(),f=null;
+   for(var i=0;i<a.length;i++)if(a[i].d===d&&a[i].p===page){f=a[i];break;}
+   if(f)f.sec=Math.round((f.sec+use)*10)/10;
+   else a.push({d:d,p:page,sec:Math.round(use*10)/10});
+   if(a.length>500)a=a.slice(-500);
+   wr(LOG,a);
+ }
+ document.addEventListener('visibilitychange',function(){
+   hidden=document.hidden;last=Date.now();
+   if(!hidden){last=Date.now();}else{flush();}
+ });
+ window.addEventListener('pagehide',flush);
+ setInterval(flush,10000);
+})();
+</script>
+</body></html>

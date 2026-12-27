@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>元宝钢琴学堂 2.0 · 进度与成就</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#5c3f20}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#head{flex:none;padding:9px 12px 7px;background:linear-gradient(#fdf8ec,#f0e2c8);
+ border-bottom:1px solid #d9c4a0}
+#head .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#head b{font-size:14px;color:#5a3816}
+#head .mt{font-size:9.5px;color:#a07a3c;white-space:nowrap}
+#head .sub{font-size:9.5px;color:#8a6c46;margin-top:3px;line-height:1.5}
+#tabs{flex:none;display:flex;gap:4px;padding:6px 9px;background:#f7eedb;
+ border-bottom:1px solid #e3d3b4}
+.pt{flex:1;font-size:10px;padding:7px 2px;border-radius:11px;border:1px solid #c9a878;
+ background:#fffdf8;color:#6b4a2a;text-align:center;cursor:pointer;white-space:nowrap}
+.pt.on{background:#8a5a24;color:#fff;border-color:#8a5a24}
+#body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 12px 22px}
+.sec{display:none}.sec.on{display:block}
+h2{font-size:12.5px;color:#8a5a24;margin:2px 0 8px;letter-spacing:.5px}
+.card{background:rgba(255,252,244,.93);border:1px solid #ddc9a8;border-radius:13px;
+ padding:11px 12px;margin-bottom:9px}
+.card h3{font-size:11px;color:#8a5a24;margin-bottom:7px}
+.goal{display:flex;align-items:center;gap:10px;padding:8px 0;
+ border-bottom:1px dashed #e0cfae;font-size:10.5px;line-height:1.55}
+.goal:last-child{border-bottom:0}
+.gdot{flex:none;width:26px;height:26px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;font-size:13px;font-weight:bold;
+ background:#e6d6b8;color:#8a6c46}
+.goal.ok .gdot{background:#6aa36a;color:#fff}
+.goal .gt{flex:1}.goal .gt b{color:#5a3816}
+.goal .gv{font-size:9.5px;color:#a07a3c;white-space:nowrap}
+canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
+ border:1px solid #ddc9a8;border-radius:12px;margin-bottom:9px}
+.mrow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:10px}
+.mrow .mn{flex:none;width:96px;color:#5a3816;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mb{flex:1;height:9px;background:#e6d6b8;border-radius:5px;overflow:hidden}
+.mrow .mb i{display:block;height:100%;border-radius:5px;
+ background:linear-gradient(90deg,#c9a23c,#8a5a24)}
+.mrow.ok .mb i{background:linear-gradient(90deg,#8fc48a,#3f8a46)}
+.mrow .mv{flex:none;width:38px;text-align:right;color:#8a5a24;font-weight:bold}
+.mrow .ml{flex:none;width:26px;font-size:8.5px;color:#a07a3c}
+#badges{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.bd{background:rgba(255,252,244,.92);border:1px solid #ddc9a8;border-radius:12px;
+ padding:9px 7px;text-align:center;opacity:.46;filter:grayscale(.7)}
+.bd.on{opacity:1;filter:none;border-color:#c9a23c;
+ box-shadow:0 4px 12px rgba(140,100,30,.16)}
+.bd .bi{font-size:21px;line-height:1.3}
+.bd .bn{font-size:9.5px;font-weight:bold;color:#5a3816;margin:3px 0 2px}
+.bd .bc{font-size:8px;color:#8a6c46;line-height:1.4}
+.bd.on .bc{color:#2f7a3a}
+.kv{display:flex;flex-wrap:wrap;gap:5px}
+.kv i{font-style:normal;font-size:9.5px;background:rgba(217,169,79,.16);
+ border-radius:8px;padding:4px 8px;color:#8a5a24}
+.kv i b{color:#c9601c}
+.erow{display:flex;justify-content:space-between;font-size:10px;padding:5px 0;
+ border-bottom:1px dashed #e0cfae}
+.erow:last-child{border-bottom:0}.erow b{color:#8a5a24}
+#exp{font-size:9px;color:#6b4a2a;line-height:1.5;word-break:break-all;
+ background:#f3e8d3;border-radius:9px;padding:9px;max-height:120px;
+ overflow-y:auto;white-space:pre-wrap;display:none}
+#bar{flex:none;display:flex;gap:5px;padding:7px 10px calc(8px + env(safe-area-inset-bottom));
+ background:#f0e2c8;border-top:1px solid #d9c4a0}
+.pb{flex:1;font-size:10px;padding:8px 3px;border-radius:11px;border:1px solid #b8893f;
+ background:#fffdf8;color:#6b4a2a;text-align:center;cursor:pointer;white-space:nowrap}
+.pb.pri{background:#8a5a24;color:#fff;border-color:#8a5a24;font-weight:bold}
+@media (max-aspect-ratio:4/5){
+ #head b{font-size:12.5px}.pt{font-size:9px;padding:7px 1px}
+ #badges{grid-template-columns:repeat(2,1fr)}.mrow .mn{width:78px}
+ canvas{height:132px}}
+</style></head><body>
+<div id="app">
+ <div id="head"><div class="r"><b>★ 进度与成就</b><span class="mt" id="hM"></span></div>
+  <div class="sub" id="hS"></div></div>
+ <div id="tabs"></div>
+ <div id="body"></div>
+ <div id="bar"><button class="pb pri" id="bHome">⌂ 总览</button>
+  <button class="pb" id="bCourse">✎ 去上课</button>
+  <button class="pb" id="bEval">🎯 去评测</button>
+  <button class="pb" id="bExp">⇪ 导出档案</button></div>
+</div>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);};
+ var LESSONS=['认识键盘','节奏入门','五线谱与简谱','单手旋律',
+   '双手合奏','音阶与琶音','踏板与表情','经典小品'];
+ var SONGS=['小星星变奏','找中央 C · 单音练习','C 大调音阶','致爱丽丝（开头）',
+   '欢乐颂（简化）','琶音练习','月光·第一乐章（简化）','G 大调小步舞曲（简化）',
+   '卡农片段（简化）','土耳其进行曲（开头·简化）','好一朵美丽的茉莉花'];
+ var TABS=['今日目标','掌握度','练习与曲线','徽章'];
+ var C={tab:0};
+ window.__PG={C:C,LESSONS:LESSONS,SONGS:SONGS,read:rd,mastery:mastery,stats:stats,
+   badges:badges,render:render,setTab:setTab};
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function day(off){var d=new Date();if(off)d.setDate(d.getDate()+off);
+   return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function mastery(i,db){var r=(db.done&&db.done[i])||{read:0,quiz:-1,play:-1};
+   return .20*(r.read?1:0)+.40*Math.max(0,r.quiz)+.40*Math.max(0,r.play);}
+ function bests(){
+   var m={},max=0,cnt=0;
+   try{for(var j=0;j<localStorage.length;j++){
+     var k=localStorage.key(j);if(k.indexOf('pa_eval_best_')!==0)continue;
+     var t=k.slice('pa_eval_best_'.length),v=parseFloat(localStorage.getItem(k)||'0');
+     if(isNaN(v))continue;m[t]=v;cnt++;if(v>max)max=v;
+   }}catch(e){}
+   return {m:m,max:max,cnt:cnt};
+ }
+ function stats(){
+   var db=rd('pa_course_v1',{done:{},unlocked:0,cur:0}),tot=0,ms=[];
+   for(var i=0;i<8;i++){var m=mastery(i,db);ms.push(m);tot+=m;}tot/=8;
+   var log=rd('pa_practice_log',[]),d=day(0),tm=0,cm=0,byday={};
+   log.forEach(function(x){cm+=x.sec;if(x.d===d)tm+=x.sec;
+     byday[x.d]=(byday[x.d]||0)+x.sec;});
+   var visits=rd('pa_page_visits',{}),days=Object.keys(byday).length;
+   var b=bests();
+   /* 今日三目标：练习 15 分钟 / 课程页有学习时长 / 评测页有学习时长 */
+   var tCourse=0,tEval=0;
+   log.forEach(function(x){if(x.d!==d)return;
+     if(x.p==='course.html')tCourse+=x.sec;if(x.p==='evaluate.html')tEval+=x.sec;});
+   var goals=[{n:'练习 15 分钟',v:(tm/60).toFixed(1)+' / 15 min',ok:tm>=900,ic:'⏱'},
+     {n:'上一节课（课程页 ≥1 分钟）',v:(tCourse/60).toFixed(1)+' min',ok:tCourse>=60,ic:'✎'},
+     {n:'做一次评测（评测页 ≥1 分钟）',v:(tEval/60).toFixed(1)+' min',ok:tEval>=60,ic:'🎯'}];
+   /* 连续天数与近 7 天达标天数 */
+   var streak=0;for(var k=0;k<60;k++){if((byday[day(-k)]||0)>0)streak++;else if(k>0)break;}
+   var last7=0;for(var k2=0;k2<7;k2++)if((byday[day(-k2)]||0)>0)last7++;
+   return {db:db,ms:ms,tot:tot,unlocked:(db.unlocked||0)+1,log:log,visits:visits,
+     tm:tm,cm:cm,byday:byday,days:days,goals:goals,best:b,streak:streak,last7:last7,
+     tCourse:tCourse,tEval:tEval};
+ }
+ function badges(s){
+   var B=[
+    ['⌨','初识键盘','第 1 阶掌握度 ≥80%',s.ms[0]>=.8],
+    ['◈','节奏新星','第 2 阶 ≥80%',s.ms[1]>=.8],
+    ['𝄞','谱面通','第 3 阶 ≥80%',s.ms[2]>=.8],
+    ['✋','单手稳','第 4 阶 ≥80%',s.ms[3]>=.8],
+    ['⇆','双手合奏','第 5 阶 ≥80%',s.ms[4]>=.8],
+    ['🎼','跑动之星','第 6 阶 ≥80%',s.ms[5]>=.8],
+    ['◐','表情大师','第 7 阶 ≥80%',s.ms[6]>=.8],
+    ['★','小品演奏家','第 8 阶 ≥80%',s.ms[7]>=.8],
+    ['🏅','高分琴童','任一曲最佳分 ≥95',s.best.max>=.95],
+    ['⏳','持之以恒','累计练习 ≥60 分钟',s.cm>=3600],
+    ['📅','七日不断','近 7 天 ≥5 天有练习',s.last7>=5],
+    ['☀','今日全达','当日三目标全完成',s.goals.every(function(g){return g.ok;})]
+   ];
+   return B;
+ }
+ /* 掌握度快照：每次打开进度页写当天值（2.0 起累积，不回溯历史） */
+ function snap(v){
+   var a=rd('pa_progress_snap',[]),d=day(0),f=false;
+   for(var i=0;i<a.length;i++)if(a[i].d===d){a[i].v=Math.round(v*1000)/10;f=true;}
+   if(!f)a.push({d:d,v:Math.round(v*1000)/10});
+   a.sort(function(x,y){return x.d<y.d?-1:1;});if(a.length>60)a=a.slice(-60);
+   wr('pa_progress_snap',a);return a;
+ }
+ /* ── Canvas 曲线（离线自绘） ── */
+ function curve(id,vals,labels,color,fmt){
+   var cv=$(id);if(!cv)return;
+   var w=cv.clientWidth||320,h=cv.clientHeight||150,dpr=Math.min(2,window.devicePixelRatio||1);
+   cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+   c.clearRect(0,0,w,h);var L=34,R=10,T=14,B=22,pw=w-L-R,ph=h-T-B;
+   c.strokeStyle='#e0cfae';c.lineWidth=1;c.font='8.5px sans-serif';c.fillStyle='#a07a3c';
+   for(var g=0;g<=4;g++){var y=T+ph*g/4;c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();
+     c.textAlign='right';c.fillText(fmt(100-g*25),L-4,y+3);c.textAlign='left';}
+   if(!vals.length){c.fillStyle='#a08a68';c.textAlign='center';
+     c.fillText('暂无快照 · 从 2.0 起每天打开本页累积',w/2,T+ph/2);c.textAlign='left';return;}
+   var n=vals.length,dx=n>1?pw/(n-1):0;
+   function X(i){return n>1?L+dx*i:L+pw/2;}
+   function Y(v){return T+ph*(1-Math.max(0,Math.min(100,v))/100);}
+   if(n>1){c.beginPath();c.moveTo(X(0),Y(vals[0]));
+     for(var i2=1;i2<n;i2++)c.lineTo(X(i2),Y(vals[i2]));
+     c.lineTo(X(n-1),T+ph);c.lineTo(X(0),T+ph);c.closePath();
+     c.fillStyle='rgba(201,162,60,.18)';c.fill();}
+   c.beginPath();c.moveTo(X(0),Y(vals[0]));
+   for(var i3=1;i3<n;i3++)c.lineTo(X(i3),Y(vals[i3]));
+   c.strokeStyle=color||'#c9601c';c.lineWidth=2;c.stroke();
+   for(var i4=0;i4<n;i4++){c.beginPath();c.arc(X(i4),Y(vals[i4]),3,0,6.284);
+     c.fillStyle=color||'#c9601c';c.fill();}
+   c.fillStyle='#8a6c46';c.textAlign='center';c.font='8px sans-serif';
+   var step=Math.max(1,Math.ceil(n/5));
+   for(var i5=0;i5<n;i5+=step)c.fillText(labels[i5].slice(5),X(i5),h-7);
+   c.textAlign='left';
+ }
+ function bars(id,s){
+   var cv=$(id);if(!cv)return;
+   var w=cv.clientWidth||320,h=cv.clientHeight||150,dpr=Math.min(2,window.devicePixelRatio||1);
+   cv.width=w*dpr;cv.height=h*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+   c.clearRect(0,0,w,h);var L=30,R=8,T=12,B=20,pw=w-L-R,ph=h-T-B;
+   c.strokeStyle='#e0cfae';c.font='8.5px sans-serif';c.fillStyle='#a07a3c';
+   var mx=1;for(var q=0;q<7;q++)mx=Math.max(mx,(s.byday[day(-q)]||0)/60);
+   mx=Math.max(mx,15);
+   for(var g=0;g<=3;g++){var y=T+ph*g/3;c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();
+     c.textAlign='right';c.fillText((mx*(1-g/3)).toFixed(0)+'m',L-4,y+3);c.textAlign='left';}
+   var bw=pw/7*.62,gap=pw/7;
+   for(var k=0;k<7;k++){
+     var dd=day(-(6-k)),v=(s.byday[dd]||0)/60,
+         bh=Math.max(0,ph*v/mx),x=L+gap*k+(gap-bw)/2,y=T+ph-bh;
+     c.fillStyle=v>0?'#c9a23c':'#e6d6b8';c.fillRect(x,y,bw,bh);
+     c.fillStyle='#8a6c46';c.font='7.5px sans-serif';c.textAlign='center';
+     c.fillText(dd.slice(5),L+gap*k+gap/2,h-6);c.textAlign='left';
+     if(v>0){c.fillStyle='#8a5a24';c.font='7.5px sans-serif';
+       c.textAlign='center';c.fillText(v.toFixed(0),L+gap*k+gap/2,y-3);c.textAlign='left';}
+   }
+ }
+ /* ── 各页渲染 ── */
+ function secGoals(s){
+   return '<h2>今日目标 · '+day(0)+'</h2><div class="card"><h3>三项目标（自动判定）</h3>'+
+     s.goals.map(function(g){return '<div class="goal '+(g.ok?'ok':'')+'">'+
+       '<div class="gdot">'+(g.ok?'✓':g.ic)+'</div><div class="gt"><b>'+g.n+'</b></div>'+
+       '<span class="gv">'+g.v+'</span></div>';}).join('')+'</div>'+
+     '<div class="card"><h3>档案速览</h3><div class="kv">'+
+     '<i>总掌握度 <b>'+(s.tot*100).toFixed(0)+'%</b></i>'+
+     '<i>已解锁 <b>'+s.unlocked+'/8</b> 阶</i>'+
+     '<i>今日 <b>'+(s.tm/60).toFixed(1)+'</b> 分钟</i>'+
+     '<i>累计 <b>'+(s.cm/60).toFixed(1)+'</b> 分钟</i>'+
+     '<i>练习 <b>'+s.days+'</b> 天</i>'+
+     '<i>连续 <b>'+s.streak+'</b> 天</i>'+
+     '<i>最佳评测 <b>'+(s.best.max*100).toFixed(0)+'</b> 分</i>'+
+     '<i>有成绩曲目 <b>'+s.best.cnt+'/10</b></i></div></div>'+
+     '<div class="card"><h3>口径说明</h3><div style="font-size:9.5px;color:#8a6c46;line-height:1.75">'+
+     '练习时长由各页统一埋点按前台停留每 10 秒累加，最小统计单位 0.1 秒；'+
+     '目标 2/3 以当日课程页 / 评测页各累计 ≥1 分钟判定。'+
+     '数据自 2.0 起累积，不回溯 1.x 历史；全部存本机，无账号。</div></div>';
+ }
+ function secMastery(s){
+   var bs=s.best.m;
+   return '<h2>8 阶掌握度</h2><div class="card">'+
+     LESSONS.map(function(n,i){var v=s.ms[i]*100,ok=v>=80;
+       return '<div class="mrow '+(ok?'ok':'')+'"><span class="mn">'+(i+1)+'. '+n+'</span>'+
+        '<span class="mb"><i style="width:'+v.toFixed(1)+'%"></i></span>'+
+        '<span class="mv">'+v.toFixed(0)+'%</span>'+
+        '<span class="ml">'+(i<s.unlocked?'✓':'🔒')+'</span></div>';}).join('')+'</div>'+
+     '<h2>11 首曲目历史最佳分</h2><div class="card">'+
+     SONGS.map(function(t){var v=bs[t];return '<div class="erow"><span>'+t+'</span>'+
+       '<b>'+(v!==undefined?(v*100).toFixed(1)+' 分':'—')+'</b></div>';}).join('')+
+     '</div><div class="card"><h3>掌握度公式</h3>'+
+     '<div style="font-size:9.5px;color:#8a6c46;line-height:1.75">'+
+     '每阶 = 讲解完成 20% + 知识点正确率 40% + 演奏综合分 40%；'+
+     '总掌握度 = 8 阶均值。评测最佳分按曲目名单独存，与课程掌握度双轨并存。</div></div>';
+ }
+ function secPractice(s){
+   return '<h2>掌握度曲线（每日快照）</h2><canvas id="cvCurve"></canvas>'+
+     '<h2>近 7 天练习时长</h2><canvas id="cvBars"></canvas>'+
+     '<div class="card"><h3>页面访问次数</h3><div class="kv">'+
+     Object.keys(s.visits).map(function(k){return '<i>'+k+' <b>'+s.visits[k]+'</b></i>';}).join('')+
+     (Object.keys(s.visits).length?'':'<i>暂无记录</i>')+'</div></div>'+
+     '<div class="card"><h3>练习日志（最近 12 条）</h3>'+
+     s.log.slice(-12).reverse().map(function(x){return '<div class="erow"><span>'+
+       x.d+' · '+x.p+'</span><b>'+(x.sec/60).toFixed(1)+' min</b></div>';}).join('')+
+     (s.log.length?'':'<div class="erow"><span>暂无记录</span><b>—</b></div>')+'</div>';
+ }
+ function secBadges(s){
+   var B=badges(s),on=B.filter(function(x){return x[3];}).length;
+   return '<h2>成就徽章 · '+on+'/'+B.length+'</h2><div id="badges">'+
+     B.map(function(b){return '<div class="bd '+(b[3]?'on':'')+'">'+
+       '<div class="bi">'+b[0]+'</div><div class="bn">'+b[1]+'</div>'+
+       '<div class="bc">'+b[2]+'</div></div>';}).join('')+'</div>'+
+     '<div class="card" style="margin-top:9px"><h3>点亮条件</h3>'+
+     '<div style="font-size:9.5px;color:#8a6c46;line-height:1.8">'+
+     '8 枚课程徽章对应各阶掌握度 ≥80%；「高分琴童」取任一曲最佳分 ≥95；'+
+     '「持之以恒」累计 ≥60 分钟；「七日不断」近 7 天 ≥5 天有记录；'+
+     '「今日全达」要求当日三目标同时完成。徽章实时由本地档案推导，无服务器。</div></div>';
+ }
+ function head(s){
+   $('hM').textContent='总掌握度 '+(s.tot*100).toFixed(0)+'% · 徽章 '+
+     badges(s).filter(function(x){return x[3];}).length+'/12';
+   $('hS').textContent='无账号完全离线 · 档案自 2.0 起累积 · 今日 '+
+     (s.tm/60).toFixed(1)+' / 15 分钟 · 连续 '+s.streak+' 天';
+ }
+ function setTab(t){
+   C.tab=t;
+   $('tabs').innerHTML=TABS.map(function(x,i){return '<div class="pt '+(i===t?'on':'')+
+     '" data-t="'+i+'">'+x+'</div>';}).join('');
+   var s=stats();snap(s.tot);head(s);
+   $('body').innerHTML=['<div class="sec">'+secGoals(s)+'</div>',
+     '<div class="sec">'+secMastery(s)+'</div>',
+     '<div class="sec">'+secPractice(s)+'</div>',
+     '<div class="sec">'+secBadges(s)+'</div>'].join('');
+   var ss=$('body').querySelectorAll('.sec');ss[C.tab].classList.add('on');
+   /* 曲线数据：快照 + 近 7 天柱 */
+   var a=rd('pa_progress_snap',[]);
+   curve('cvCurve',a.map(function(x){return x.v;}),a.map(function(x){return x.d;}),
+     '#c9601c',function(v){return v.toFixed(0)+'%';});
+   bars('cvBars',s);
+ }
+ function render(){setTab(C.tab);}
+ $('tabs').addEventListener('click',function(e){
+   var el=e.target;while(el&&el!==this){if(el.classList.contains('pt')){
+     setTab(+el.getAttribute('data-t'));return;}el=el.parentNode;}
+ });
+ $('bHome').onclick=function(){location.href='home.html';};
+ $('bCourse').onclick=function(){location.href='course.html';};
+ $('bEval').onclick=function(){location.href='evaluate.html';};
+ $('bExp').onclick=function(){
+   var s=stats(),o={version:'2.0',exported:new Date().toISOString(),
+     course:rd('pa_course_v1',{}),snap:rd('pa_progress_snap',[]),
+     log:rd('pa_practice_log',[]),visits:rd('pa_page_visits',{}),
+     best:s.best.m,total:s.tot};
+   var el=$('exp');if(!el){el=document.createElement('div');el.id='exp';
+     $('body').appendChild(el);}
+   el.style.display=el.style.display==='block'?'none':'block';
+   el.textContent=JSON.stringify(o);
+ };
+ window.addEventListener('resize',function(){if(C.tab===2){
+   var a=rd('pa_progress_snap',[]),s=stats();
+   curve('cvCurve',a.map(function(x){return x.v;}),a.map(function(x){return x.d;}),
+     '#c9601c',function(v){return v.toFixed(0)+'%';});bars('cvBars',s);}});
+ render();
+})();
+</script>
+<script>
+/* ══ 元宝钢琴学堂 2.0 · 统一学习埋点（只读计时，不改动页面逻辑） ══ */
+(function(){
+ var LOG='pa_practice_log',VIS='pa_page_visits';
+ var page=(location.pathname.split('/').pop()||'index.html').split('#')[0]||'index.html';
+ function day(){var d=new Date();return d.getFullYear()+'-'+
+   ('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+ function rd(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+ function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ var v=rd(VIS,{});v[page]=(v[page]||0)+1;wr(VIS,v);
+ var last=Date.now(),acc=0,hidden=false;
+ function flush(){
+   var now=Date.now(),dt=Math.min(30,(now-last)/1000);last=now;
+   if(hidden||dt<=0)return;
+   acc+=dt;if(acc<10)return;
+   var use=acc;acc=0,last=now;
+   var a=rd(LOG,[]),d=day(),f=null;
+   for(var i=0;i<a.length;i++)if(a[i].d===d&&a[i].p===page){f=a[i];break;}
+   if(f)f.sec=Math.round((f.sec+use)*10)/10;
+   else a.push({d:d,p:page,sec:Math.round(use*10)/10});
+   if(a.length>500)a=a.slice(-500);
+   wr(LOG,a);
+ }
+ document.addEventListener('visibilitychange',function(){
+   hidden=document.hidden;last=Date.now();
+   if(!hidden){last=Date.now();}else{flush();}
+ });
+ window.addEventListener('pagehide',flush);
+ setInterval(flush,10000);
+})();
+</script>
+</body></html>
