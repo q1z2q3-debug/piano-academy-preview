@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>apkkit · APK 构建插件能力说明</title>
+<title>apkkit 1.1 · APK 构建插件能力说明</title>
 <style>
 body{background:#f7f1e4;color:#5c3f20;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;line-height:1.7}
 .wrap{max-width:820px;margin:0 auto}
@@ -14,7 +14,7 @@ td,th{border-bottom:1px solid #e3d3b4;padding:6px 4px;text-align:left}
 small{color:#8a6c46}
 </style>
 <div class="wrap">
-<h1>apkkit · APK 构建插件</h1>
+<h1>apkkit 1.1 · APK 构建插件</h1>
 <small>「生成 APK 的能力」已沉淀为离线可复用工具包，同步在私有主仓 <code>apkkit/</code>。本页为在线能力说明。</small>
 
 <div class="card"><span class="k">一句话</span>：把「HTML 资产 + WebView 壳」变成可安装、已签名、可校验的 Android APK，全程只用官方命令行工具，不需要 Android Studio / Gradle / 联网。</div>
@@ -36,6 +36,13 @@ small{color:#8a6c46}
 <h2>安全约定</h2>
 <div class="card">口令只走 <code>APK_KS_PASS / APK_KEY_PASS</code> 环境变量，不进配置、不打日志；签名密钥以 <code>keystore/*.enc</code> 密文随包（AES-256-GCM + PBKDF2-HMAC-SHA256），<b>口令不在仓库</b>；明文 keystore、中间 APK、构建产物全被 <code>.gitignore</code> 排除。</div>
 
+<h2>1.1 新增：动态包名</h2>
+<div class="card"><code>init_project.py --package com.any.app</code> 直接生成可构建项目。当包名与内置 DEX 壳不同时，Manifest 的 <code>android:name=".MainActivity"</code> 自动写成全限定名 <code>com.yuanbao.piano.MainActivity</code>，指向 DEX 内已存在的类——<b>换包名无需 JDK / dx 重编译</b>。已用 <code>aapt dump xmltree</code> 核验 package / activity 名 / DEX 类三者一致。</div>
+
+<h2>1.1 新增：SDK 工具链自动定位 + CI</h2>
+<div class="card"><code>setup_toolchain.py --out ./_tc</code> 探测 <code>$ANDROID_HOME</code> 等路径，只选同时带 aapt + zipalign 的 build-tools，生成统一符号链接工具链（含 apksigner.jar、android.jar、原生库软链）。<br><br>
+主仓 <code>.github/workflows/build-apk.yml</code>：workflow_dispatch（可输包名/版本）或 push / tag 触发 → 定位工具链 → 用 <code>VAULT_PASSPHRASE</code> secret 解密密文 keystore 到 <code>RUNNER_TEMP</code> → 从内页 zip 准备 assets → 构建 → 独立复核 → 上传 APK 与 JSON 报告 → 删除明文密钥。<b>工作流里无任何明文口令</b>。</div>
+
 <h2>实跑验证（2026-12-28）</h2>
 <table>
 <tr><th>项目</th><th>结果</th></tr>
@@ -44,10 +51,13 @@ small{color:#8a6c46}
 <tr><td>独立复核</td><td>包名 / 版本 / assets 数断言全 ok=true</td></tr>
 <tr><td>从零骨架出包</td><td>12880 字节、2 assets、版本覆盖生效、复核 ok=true</td></tr>
 <tr><td>密钥密文往返</td><td>.enc 解密后与原 keystore 逐字节一致</td></tr>
+<tr><td>动态包名</td><td>com.yuanbao.demoapp / 1.4，12879 字节，launcher 全限定名，复核 ok=true</td></tr>
+<tr><td>工具链自动定位</td><td>setup_toolchain.py 生成 ./_tc，补 4 个原生库软链</td></tr>
+<tr><td>CI 命令序列本地模拟</td><td>2.6 标准包 + com.yuanbao.ciapp / 2.7 变体，构建与复核全通过</td></tr>
 </table>
 
 <h2>边界</h2>
-<div class="card">内置 DEX 壳类名固定 <code>com.yuanbao.piano.MainActivity</code>，换包名需本机 JDK + dx 重编译（脚本自动给出命令）；不做 AAB、不做渠道包、不接应用市场。</div>
+<div class="card">内置 DEX 壳类名仍是 <code>com.yuanbao.piano.MainActivity</code>（靠 Manifest 全限定引用绕开重编译）；要改 Java 原生逻辑仍需 JDK + dx。动态包名只做了静态一致性核验，<b>未做真机安装启动验证</b>；CI 命令序列已本地逐步模拟，GitHub Actions 实跑需先配置三个 secrets。不做 AAB、不做渠道包、不接应用市场。</div>
 
 <p><a href="nav.html">← 返回在线预览导航</a> · <a href="https://github.com/q1z2q3-debug/animal-collection/tree/main/apkkit">GitHub 主仓 apkkit/（私有，需登录）</a></p>
 </div>
