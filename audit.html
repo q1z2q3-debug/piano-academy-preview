@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>元宝钢琴学堂 2.1 · 音质审核</title>
+<title>元宝钢琴学堂 2.4 · 音质审核（含交响压测）</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
@@ -50,8 +50,8 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
  .ab{font-size:9px}.ch{font-size:9px;padding:6px 7px}}
 </style></head><body>
 <div id="app">
- <div id="head"><div class="r"><b>♫ 音质音色复核 · v6.1 杂音修复</b>
-  <span class="mt">2.2 · 多音削波复核</span></div>
+ <div id="head"><div class="r"><b>♫ 音质音色复核 · v6.2 软限幅定稿</b>
+  <span class="mt">2.4 · 交响压测复核</span></div>
   <div class="sub" id="hS"></div></div>
  <div id="chips"></div>
  <div id="body"></div>
@@ -196,7 +196,17 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
    '<div class="card"><h3>代价（如实）</h3><p>示范段整体 RMS 约降 8dB（'+n.rms4+' → '+n.rms7+
    ' dB），单音只轻约 4dB；削波样本 '+n.clip4+' → '+n.clip7+
    '（降约 88%），峰值 '+n.peak4+' → '+n.peak7+'。仍有极少量瞬时削波，'+
-   '继续压会更明显地牺牲响度，因此停在这一档。</p></div>';
+   '继续压会更明显地牺牲响度，因此停在这一档。</p></div>'+
+   '<div class="card"><h3>P10 · 交响曲压测复核（2.4）</h3>'+
+   '<p>用贝多芬《第五交响曲》命运动机钢琴缩谱（12 小节 / 81 音 / 最大 6 音同拍 / ff 强奏）压测全链路：'+
+   'mf·标准整音·踏板关时峰值 <b>3.280</b>、削波 <b>930 / 1148928</b>（0.081%）；'+
+   'ff·明亮整音·踏板开反而零削波——限幅器 attack 对密集和弦起音瞬态漏过，'+
+   '踏板开时压缩器持续起控把电平压得更低，并非多出音源。</p>'+
+   '<p>修复：comp 之后串 tanh 型 WaveShaper 软限幅（|x|&lt;0.80 线性透明、上限约 0.95），6 个发声页统一覆盖。'+
+   '复核：整曲零削波，峰值 <b>0.964</b>，RMS 仅变 0.8dB；单音 pp→ff 动态 <b>14.4dB</b>、'+
+   'C4 稳态谐波列 <b>1 / .90 / .41 / .30 / .18</b> 与 v6 定稿一致，音色未被改动。</p>'+
+   '<p>如实：密集和弦下压缩器饱和会把力度动态压平（该组合约 0.2dB），'+
+   '这是为不削波做的限幅折中；要恢复需改为逐音归一化或多段压缩，会动 P6 校准。</p></div>';
  }
  function setTab(t){
   C.tab=t;
@@ -227,7 +237,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
  $('bPiano').onclick=function(){location.href='piano.html';};
  $('bEval').onclick=function(){location.href='evaluate.html';};
  window.addEventListener('resize',function(){setTab(C.tab);});
- $('hS').textContent='v6.1 杂音修复已覆盖 6 个发声页 · 5 个页签可查实测数据与排除过程';
+ $('hS').textContent='v6.2 软限幅已覆盖 6 个发声页 · 5 个页签含《命运》交响曲压测证据';
  setTab(0);
 })();
 </script>
