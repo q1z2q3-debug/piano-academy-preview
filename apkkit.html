@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>apkkit · APK 构建插件能力说明</title>
+<style>
+body{background:#f7f1e4;color:#5c3f20;font-family:-apple-system,"PingFang SC",sans-serif;padding:18px;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:20px;color:#7a4a22}h2{font-size:15px;color:#8a5a24;margin-top:26px;border-left:4px solid #c9a878;padding-left:9px}
+.card{background:#fffdf8;border:1px solid #d9c4a0;border-radius:12px;padding:14px;margin:12px 0;font-size:13px}
+code{background:#f1e6d0;border-radius:4px;padding:1px 5px;font-size:12px}
+.k{color:#8a5a24;font-weight:bold}
+a{color:#7a4a22}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid #e3d3b4;padding:6px 4px;text-align:left}
+small{color:#8a6c46}
+</style>
+<div class="wrap">
+<h1>apkkit · APK 构建插件</h1>
+<small>「生成 APK 的能力」已沉淀为离线可复用工具包，同步在私有主仓 <code>apkkit/</code>。本页为在线能力说明。</small>
+
+<div class="card"><span class="k">一句话</span>：把「HTML 资产 + WebView 壳」变成可安装、已签名、可校验的 Android APK，全程只用官方命令行工具，不需要 Android Studio / Gradle / 联网。</div>
+
+<h2>六个能力</h2>
+<div class="card">
+① <span class="k">init_project</span> 生成 WebView 项目骨架（Manifest、MainActivity.java、通用 DEX 壳、图标、起始页、config.json）<br>
+② <span class="k">aapt package</span> 把 res / assets 打进无签名 APK，HTML 走 <code>file:///android_asset/</code> 断网可用<br>
+③ <span class="k">DEX 注入</span> 以标准条目名注入 classes.dex，与 cwd 无关<br>
+④ <span class="k">zipalign -f -p 4</span> 4 字节对齐，构建后 <code>-c -p 4</code> 反查<br>
+⑤ <span class="k">apksigner 31.0.2</span> v1+v2+v3 同开，兼容 Android 5.0~11+，同包名同密钥可覆盖安装<br>
+⑥ <span class="k">verify_apk</span> 独立复核签名 / 对齐 / badging / DEX / assets / ZIP 完整性 / SHA256，输出 JSON 报告
+</div>
+
+<h2>流水线</h2>
+<div class="card"><code>Manifest(临时覆盖) + res/ + assets/ → aapt package → 注入 classes.dex → zipalign → apksigner(v1/v2/v3) → 内建复核 → app.apk + JSON 报告</code><br>
+版本升级用 <code>--version-code / --version-name / --label / --package</code> 覆盖临时 Manifest，<b>不改项目原文件</b>。</div>
+
+<h2>安全约定</h2>
+<div class="card">口令只走 <code>APK_KS_PASS / APK_KEY_PASS</code> 环境变量，不进配置、不打日志；签名密钥以 <code>keystore/*.enc</code> 密文随包（AES-256-GCM + PBKDF2-HMAC-SHA256），<b>口令不在仓库</b>；明文 keystore、中间 APK、构建产物全被 <code>.gitignore</code> 排除。</div>
+
+<h2>实跑验证（2026-12-28）</h2>
+<table>
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>插件重打包 2.6</td><td>758861 字节，10.5 秒，v1/v2/v3 全 true，4 字节对齐通过</td></tr>
+<tr><td>与线上包对比</td><td>17 个 ZIP 条目逐项 MD5 全一致（10 assets + DEX + 签名块等）</td></tr>
+<tr><td>独立复核</td><td>包名 / 版本 / assets 数断言全 ok=true</td></tr>
+<tr><td>从零骨架出包</td><td>12880 字节、2 assets、版本覆盖生效、复核 ok=true</td></tr>
+<tr><td>密钥密文往返</td><td>.enc 解密后与原 keystore 逐字节一致</td></tr>
+</table>
+
+<h2>边界</h2>
+<div class="card">内置 DEX 壳类名固定 <code>com.yuanbao.piano.MainActivity</code>，换包名需本机 JDK + dx 重编译（脚本自动给出命令）；不做 AAB、不做渠道包、不接应用市场。</div>
+
+<p><a href="nav.html">← 返回在线预览导航</a> · <a href="https://github.com/q1z2q3-debug/animal-collection/tree/main/apkkit">GitHub 主仓 apkkit/（私有，需登录）</a></p>
+</div>
