@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>元宝钢琴学堂 2.4 · 音质审核（含交响压测）</title>
+<title>元宝钢琴学堂 2.5 · 音质审核（含完整曲压测）</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
@@ -51,7 +51,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
 </style></head><body>
 <div id="app">
  <div id="head"><div class="r"><b>♫ 音质音色复核 · v6.2 软限幅定稿</b>
-  <span class="mt">2.4 · 交响压测复核</span></div>
+  <span class="mt">2.5 · 完整曲压测复核</span></div>
   <div class="sub" id="hS"></div></div>
  <div id="chips"></div>
  <div id="body"></div>
@@ -206,7 +206,15 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
    '复核：整曲零削波，峰值 <b>0.964</b>，RMS 仅变 0.8dB；单音 pp→ff 动态 <b>14.4dB</b>、'+
    'C4 稳态谐波列 <b>1 / .90 / .41 / .30 / .18</b> 与 v6 定稿一致，音色未被改动。</p>'+
    '<p>如实：密集和弦下压缩器饱和会把力度动态压平（该组合约 0.2dB），'+
-   '这是为不削波做的限幅折中；要恢复需改为逐音归一化或多段压缩，会动 P6 校准。</p></div>';
+   '这是为不削波做的限幅折中；要恢复需改为逐音归一化或多段压缩，会动 P6 校准。</p></div>'+
+   '<div class="card"><h3>P11 · 完整曲压测复核（2.5）</h3>'+
+   '<p>曲库第一首完整曲目：贝多芬《致爱丽丝》WoO 59，A–B–A–C–A 回旋曲式，'+
+   '3/8 拍、106 小节、<b>973 音</b>、159 拍 / 72BPM ≈ <b>2 分 12 秒</b>，切成 5 个分段。'+
+   '谱面改为按段渲染（单段 canvas 宽 6500~8800px，不撑出 106 小节超宽画布），'+
+   '播放头跨段自动跟随，评测期望表 973 音、热力图按段只建 22 格。</p>'+
+   '<p>实测：6 个发声页 DEMOS=8、分级曲库 13 首；播放头跳到 20/34/62/95/125/155 拍时'+
+   '自动切到 A₁/B/A₂/C/A₃/A₃ 段；五段各录 3 秒音频，峰值 0.025~0.037、'+
+   '<b>零削波</b>、零报错；v6.2 音色参数未改。</p></div>';
  }
  function setTab(t){
   C.tab=t;
@@ -237,7 +245,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
  $('bPiano').onclick=function(){location.href='piano.html';};
  $('bEval').onclick=function(){location.href='evaluate.html';};
  window.addEventListener('resize',function(){setTab(C.tab);});
- $('hS').textContent='v6.2 软限幅已覆盖 6 个发声页 · 5 个页签含《命运》交响曲压测证据';
+ $('hS').textContent='v6.2 软限幅已覆盖 6 个发声页 · 5 个页签含《命运》与《致爱丽丝》完整曲压测证据';
  setTab(0);
 })();
 </script>
