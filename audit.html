@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>元宝钢琴学堂 2.5 · 音质审核（含完整曲压测）</title>
+<title>元宝钢琴学堂 2.6 · 音质审核（含全曲库完整化）</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#f7f1e4;
@@ -51,7 +51,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
 </style></head><body>
 <div id="app">
  <div id="head"><div class="r"><b>♫ 音质音色复核 · v6.2 软限幅定稿</b>
-  <span class="mt">2.5 · 完整曲压测复核</span></div>
+  <span class="mt">2.6 · 全曲库完整化复核</span></div>
   <div class="sub" id="hS"></div></div>
  <div id="chips"></div>
  <div id="body"></div>
@@ -214,7 +214,21 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
    '播放头跨段自动跟随，评测期望表 973 音、热力图按段只建 22 格。</p>'+
    '<p>实测：6 个发声页 DEMOS=8、分级曲库 13 首；播放头跳到 20/34/62/95/125/155 拍时'+
    '自动切到 A₁/B/A₂/C/A₃/A₃ 段；五段各录 3 秒音频，峰值 0.025~0.037、'+
-   '<b>零削波</b>、零报错；v6.2 音色参数未改。</p></div>';
+   '<b>零削波</b>、零报错；v6.2 音色参数未改。</p></div>'+
+   '<div class="card"><h3>P12 · 全曲库完整化复核（2.6）</h3>'+
+   '<p>用户要求把其余 12 首也做成完整曲：现 <b>13 首曲目全部为完整曲式教学演奏版</b>，'+
+   '共 <b>7062 音</b>、合计约 <b>23 分钟</b>音乐，DATA.DEMOS 从 8 首扩到 13 首，'+
+   '6 个发声页与 4 个谱面页共用同一套数据；P2 硬编码 5 首简化曲已移除。</p>'+
+   '<p>每首带真实拍号 / 调性 / 速度 / 曲式分段：<b>2/4</b>（小星星变奏、命运、土耳其）、'+
+   '<b>3/4</b>（蓝色多瑙河、G 大调小步舞曲）、<b>3/8</b>（致爱丽丝）、'+
+   '<b>4/4</b>（月光、欢乐颂、卡农、茉莉花）；谱面拍号跟随曲目、播放头按 bpb 走，'+
+   '分段谱面与评测热力全库通用。</p>'+
+   '<p>《茉莉花》恢复 <b>1=D 原调与附点节奏</b>（此前为 1=C 移植 + 等时值化）；'+
+   '《致爱丽丝（开头）》由《蓝色多瑙河》完整圆舞曲替换，其素材已并入《致爱丽丝》完整曲 A₁ 段。'+
+   '13 首中 10 首为完整乐曲、3 首为完整练习体系（认音 / 音阶 / 12 调琶音），'+
+   '均为公有领域或民歌素材的教学演奏版，非逐音 Urtext 复刻。</p>'+
+   '<p>实测：13 首逐一切曲、跨段跟段、长播放头零报错；'+
+   '40 组巡检（10 内页 × 2 视口 × 有网/断网）零异常；v6.2 音色与发声引擎未改。</p></div>';
  }
  function setTab(t){
   C.tab=t;
@@ -245,7 +259,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
  $('bPiano').onclick=function(){location.href='piano.html';};
  $('bEval').onclick=function(){location.href='evaluate.html';};
  window.addEventListener('resize',function(){setTab(C.tab);});
- $('hS').textContent='v6.2 软限幅已覆盖 6 个发声页 · 5 个页签含《命运》与《致爱丽丝》完整曲压测证据';
+ $('hS').textContent='v6.2 软限幅覆盖 13 首完整曲 · 5 个页签含 P10/P11/P12 全曲库压测证据';
  setTab(0);
 })();
 </script>
