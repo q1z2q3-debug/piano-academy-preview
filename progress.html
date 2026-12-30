@@ -86,7 +86,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
  var $=function(i){return document.getElementById(i);};
  var LESSONS=['认识键盘','节奏入门','五线谱与简谱','单手旋律',
    '双手合奏','音阶与琶音','踏板与表情','经典小品'];
- var SONGS=["小星星变奏曲（完整 · 主题与12变奏）", "找中央 C · 完整认音练习", "C 大调音阶（完整 · 双手四八度）", "蓝色多瑙河（完整 · 圆舞曲）", "好一朵美丽的茉莉花（完整 · 江苏民歌）", "欢乐颂（完整 · 主题与变奏）", "琶音练习（完整 · 12调体系）", "月光·第一乐章（完整）", "G 大调小步舞曲（完整）", "致爱丽丝（完整曲 · ABACA）", "卡农（完整 · D大调）", "第五交响曲《命运》第一乐章（完整 · 奏鸣曲式）", "土耳其进行曲（完整 · Alla Turca）"];
+ var SONGS=["小星星变奏曲（完整 · 主题与12变奏）", "粉刷匠（完整 · 波兰民歌）", "找中央 C · 完整认音练习", "新年好（完整 · 教材版）", "C 大调音阶（完整 · 双手四八度）", "蓝色多瑙河（完整 · 圆舞曲）", "好一朵美丽的茉莉花（完整 · 江苏民歌）", "欢乐颂（完整 · 主题与变奏）", "琶音练习（完整 · 12调体系）", "月光·第一乐章（完整）", "G 大调小步舞曲（完整）", "致爱丽丝（完整曲 · ABACA）", "卡农（完整 · D大调）", "第五交响曲《命运》第一乐章（完整 · 奏鸣曲式）", "土耳其进行曲（完整 · Alla Turca）"];
  var TABS=['今日目标','掌握度','练习与曲线','徽章'];
  var C={tab:0};
  window.__PG={C:C,LESSONS:LESSONS,SONGS:SONGS,read:rd,mastery:mastery,stats:stats,
@@ -230,7 +230,7 @@ canvas{width:100%;height:150px;display:block;background:rgba(255,252,244,.9);
         '<span class="mb"><i style="width:'+v.toFixed(1)+'%"></i></span>'+
         '<span class="mv">'+v.toFixed(0)+'%</span>'+
         '<span class="ml">'+(i<s.unlocked?'✓':'🔒')+'</span></div>';}).join('')+'</div>'+
-     '<h2>13 首完整曲目历史最佳分</h2><div class="card">'+
+     '<h2>15 首完整曲目历史最佳分</h2><div class="card">'+
      SONGS.map(function(t){var v=bs[t];return '<div class="erow"><span>'+t+'</span>'+
        '<b>'+(v!==undefined?(v*100).toFixed(1)+' 分':'—')+'</b></div>';}).join('')+
      '</div><div class="card"><h3>掌握度公式</h3>'+
